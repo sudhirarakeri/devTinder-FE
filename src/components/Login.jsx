@@ -8,6 +8,7 @@ import { BASE_URL } from "../utils/constants";
 const Login = () => {
   let [emailId, setEmailId] = useState("sudhir@gmail.com");
   let [password, setPassword] = useState("Sudhir@123");
+  let [error, setError] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -23,16 +24,16 @@ const Login = () => {
           withCredentials: true,
         },
       );
-      console.log(res.data);
       dispatch(addUser(res.data));
       return navigate("/");
     } catch (err) {
-      console.log(err);
+      setError(err?.response?.data || "Something went wrong")
+      // console.log(err);
     }
   };
 
   return (
-    <div className="flex items-center justify-center pt-15">
+    <div className="flex items-center justify-center pt-1">
       <div className="card bg-base-100 w-96 shadow-sm ">
         <div className="card-body">
           <h2 className="card-title justify-center">Login Page</h2>
@@ -56,6 +57,7 @@ const Login = () => {
               onChange={(e) => setPassword(e.target.value)}
             />
           </fieldset>
+          <p className="text-red-500">{error}</p>
           <div className="card-actions justify-center">
             <button className="btn btn-primary" onClick={handleLogin}>
               Login
