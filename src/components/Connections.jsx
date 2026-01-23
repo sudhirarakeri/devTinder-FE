@@ -7,14 +7,12 @@ import { addConnections } from "../utils/connectionsSlice";
 const Connections = () => {
   const connection = useSelector((store) => store.connection);
   const dispatch = useDispatch();
-  console.log("con", connection);
   const getConnections = async () => {
     try {
       const res = await axios.get(BASE_URL + "/user/connections", {
         withCredentials: true,
       });
 
-      console.log(res);
       dispatch(addConnections(res?.data));
     } catch (error) {}
   };
@@ -22,6 +20,13 @@ const Connections = () => {
   useEffect(() => {
     getConnections();
   }, []);
+
+  if (connection?.data?.length === 0)
+    return (
+      <h6 className="text-bold p-5 text-3xl text-center p-30">
+        No connections till now..!
+      </h6>
+    );
   return (
     connection?.data?.length && (
       <div className="text-center">
@@ -31,25 +36,28 @@ const Connections = () => {
             return (
               <div
                 key={item?._id}
-                className="flex bg-neutral-600 rounded-md text-white shadow-md w-250 mx-auto p-5"
+                className="flex text-left bg-neutral-600 rounded-md text-white shadow-md w-250 mx-auto p-5 m-5"
               >
                 <div>
-                  <img
-                    src={item?.photo}
-                    width="50%"
-                    className="rounded-full"
-                  ></img>
+                  <figure className="w-30">
+                    <img
+                      src={item?.photo}
+                      className="object-cover w-30 h-30 rounded-full"
+                    ></img>
+                  </figure>
                 </div>
-                <div className="text-left text-1xl">
-                  <h1 className="text-white text-2xl text-bold">
-                    {item?.firstName + " " + item?.lastName}
-                  </h1>
-                  <p>
-                    {item?.age &&
-                      item?.gender &&
-                      item?.age + " " + item?.gender}
-                  </p>
-                  <p>{item?.about}</p>
+                <div>
+                  <div className="text-left text-1xl ml-5">
+                    <h1 className="text-white text-2xl text-bold">
+                      {item?.firstName + " " + item?.lastName}
+                    </h1>
+                    <p>
+                      {item?.age &&
+                        item?.gender &&
+                        item?.age + " " + item?.gender}
+                    </p>
+                    <p>{item?.about}</p>
+                  </div>
                 </div>
               </div>
             );

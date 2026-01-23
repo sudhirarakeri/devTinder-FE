@@ -62,6 +62,11 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/request" className="text-black">
+                  Request
+                </Link>
+              </li>
+              <li>
                 <a onClick={handleLogout} className="text-black">
                   Logout
                 </a>

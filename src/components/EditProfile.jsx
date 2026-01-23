@@ -6,7 +6,6 @@ import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 
 const EditProfile = ({ user }) => {
-  console.log(user);
   let [firstName, setFirstName] = useState(user?.firstName);
   let [lastName, setLastName] = useState(user?.lastName);
   let [age, setAge] = useState(user?.age);
