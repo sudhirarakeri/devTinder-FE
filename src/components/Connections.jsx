@@ -3,6 +3,7 @@ import { BASE_URL } from "../utils/constants";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addConnections } from "../utils/connectionsSlice";
+import { Link } from "react-router-dom";
 
 const Connections = () => {
   const connection = useSelector((store) => store.connection);
@@ -58,6 +59,11 @@ const Connections = () => {
                     </p>
                     <p>{item?.about}</p>
                   </div>
+                </div>
+                <div className="">
+                  <Link to={"/chat/" + item?._id}>
+                    <button className="btn btn-warning">chat</button>
+                  </Link>
                 </div>
               </div>
             );
